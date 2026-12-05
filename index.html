@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSI Network Lab</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header class="encabezado">
+    <div>
+        <h1>OSI NETWORK LAB</h1>
+        <p>Laboratorio interactivo de Redes y Comunicaciones</p>
+    </div>
+    <span class="estado">● SISTEMA ACTIVO</span>
+</header>
+
+<div class="contenedor">
+
+    <!-- BARRA LATERAL: MODELO OSI -->
+    <aside class="menu">
+        <h3>MODELO OSI</h3>
+
+        <button onclick="mostrarCapa(7)">07 · Aplicación</button>
+        <button onclick="mostrarCapa(6)">06 · Presentación</button>
+        <button onclick="mostrarCapa(5)">05 · Sesión</button>
+        <button onclick="mostrarCapa(4)">04 · Transporte</button>
+        <button onclick="mostrarCapa(3)">03 · Red</button>
+        <button onclick="mostrarCapa(2)">02 · Enlace de datos</button>
+        <button onclick="mostrarCapa(1)">01 · Física</button>
+
+        <hr>
+
+        <p class="nota-menu">REDES Y COMUNICACIONES</p>
+        <p class="nota-menu">SIMULADOR EDUCATIVO</p>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <!-- TITULO PRINCIPAL DEL LABORATORIO -->
+        <section class="panel simulador" id="simulador">
+
+            <div class="simulador-titulo">
+                <div>
+                    <span class="etiqueta-seccion">
+                        LABORATORIO INTERACTIVO
+                    </span>
+
+                    <h2>SIMULACIÓN DE TRANSMISIÓN OSI</h2>
+
+                    <p>
+                        Escribe un mensaje y observa cómo se encapsula,
+                        transmite y desencapsula a través de las siete capas
+                        del modelo OSI.
+                    </p>
+                </div>
+
+                <span class="insignia">PC A ↔ PC B</span>
+            </div>
+
+            <!-- VENTANA DE INFORMACIÓN DE LAS CAPAS -->
+            <!-- Permanece oculta hasta seleccionar una capa -->
+            <section class="panel panel-capa" id="panelCapa" hidden>
+
+                <div class="titulo-panel">
+                    <span id="numeroCapa">CAPA OSI</span>
+                    <h2 id="tituloCapa">Información de la capa</h2>
+                </div>
+
+                <div class="datos">
+
+                    <h3>FUNCIÓN DE LA CAPA</h3>
+                    <p id="descripcion">
+                        Selecciona una capa del menú para visualizar
+                        su funcionamiento.
+                    </p>
+
+                    <h3>PROTOCOLOS Y TECNOLOGÍAS</h3>
+                    <p id="protocolos">
+                        Aquí se mostrarán sus protocolos y tecnologías.
+                    </p>
+
+                    <h3>EJEMPLO PRÁCTICO</h3>
+                    <p id="ejemplo">
+                        Aquí se mostrará un ejemplo práctico.
+                    </p>
+
+                    <h3>UNIDAD DE DATOS</h3>
+                    <p id="unidad">
+                        Unidad de datos de la capa.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- CONFIGURACIÓN DE LA TRANSMISIÓN -->
+            <div class="configuracion-red">
+
+                <div class="campo-simulacion">
+                    <label for="mensajeOSI">MENSAJE QUE SE ENVIARÁ</label>
+
+                    <textarea
+                        id="mensajeOSI"
+                        rows="2"
+                        maxlength="120"
+                        placeholder="Escribe aquí tu mensaje..."
+                    >HOLA MUNDO</textarea>
+                </div>
+
+                <div class="config-grid">
+
+                    <div class="campo-simulacion">
+                        <label for="ipOrigen">IP DE ORIGEN</label>
+                        <input
+                            id="ipOrigen"
+                            type="text"
+                            value="192.168.1.10"
+                        >
+                    </div>
+
+                    <div class="campo-simulacion">
+                        <label for="ipDestino">IP DE DESTINO</label>
+                        <input
+                            id="ipDestino"
+                            type="text"
+                            value="192.168.1.20"
+                        >
+                    </div>
+
+                    <div class="campo-simulacion">
+                        <label for="puertoOrigen">PUERTO ORIGEN</label>
+                        <input
+                            id="puertoOrigen"
+                            type="number"
+                            min="1"
+                            max="65535"
+                            value="5000"
+                        >
+                    </div>
+
+                    <div class="campo-simulacion">
+                        <label for="puertoDestino">PUERTO DESTINO</label>
+                        <input
+                            id="puertoDestino"
+                            type="number"
+                            min="1"
+                            max="65535"
+                            value="80"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="acciones-simulador">
+
+                    <button
+                        type="button"
+                        id="btnTransmitir"
+                        class="btn-transmitir"
+                    >
+                        ▶ INICIAR TRANSMISIÓN
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnLimpiar"
+                        class="btn-limpiar"
+                    >
+                        ↺ REINICIAR
+                    </button>
+
+                </div>
+
+                <p class="ayuda-simulador">
+                    Los valores de IP y puertos son ejemplos configurables
+                    para la demostración. La simulación no envía paquetes
+                    reales por la red.
+                </p>
+
+            </div>
+
+            <!-- EQUIPOS EMISOR Y RECEPTOR -->
+            <div class="equipos-red">
+
+                <div class="equipo">
+                    <div class="equipo-icono">▣</div>
+
+                    <div>
+                        <strong>PC A · EMISOR</strong>
+                        <span id="estadoEmisor">
+                            Preparado para enviar
+                        </span>
+                    </div>
+                </div>
+
+                <div class="medio-red">
+                    <span id="estadoMedio">MEDIO DE TRANSMISIÓN</span>
+
+                    <div class="linea-red" id="lineaRed">
+                        <span id="paqueteAnimado">●</span>
+                    </div>
+                </div>
+
+                <div class="equipo">
+                    <div class="equipo-icono">▣</div>
+
+                    <div>
+                        <strong>PC B · RECEPTOR</strong>
+                        <span id="estadoReceptor">
+                            Esperando datos
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BARRA DE PROGRESO -->
+            <div class="progreso-simulacion">
+
+                <div class="progreso-cabecera">
+                    <strong id="tituloProgreso">
+                        ESPERANDO INICIO
+                    </strong>
+
+                    <span id="contadorProgreso">
+                        0 / 7 capas
+                    </span>
+                </div>
+
+                <div class="barra-progreso">
+                    <span id="barraProgreso"></span>
+                </div>
+
+            </div>
+
+            <!-- RECORRIDO DE LOS DATOS -->
+            <div class="recorrido-grid">
+
+                <div class="recorrido-columna">
+                    <h3>↓ EMISOR: ENCAPSULACIÓN</h3>
+
+                    <div id="capasEmisor" class="capas-recorrido">
+                        <p class="mensaje-vacio">
+                            Inicia la transmisión para observar el recorrido
+                            por las siete capas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="recorrido-columna">
+                    <h3>↑ RECEPTOR: DESENCAPSULACIÓN</h3>
+
+                    <div id="capasReceptor" class="capas-recorrido">
+                        <p class="mensaje-vacio">
+                            Aquí se mostrará cómo el receptor procesa
+                            los datos.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RESULTADO -->
+            <div
+                class="resultado-transmision"
+                id="resultadoTransmision"
+                aria-live="polite"
+            >
+                <h3>RESULTADO DE LA TRANSMISIÓN</h3>
+
+                <p>
+                    El mensaje original y su representación binaria
+                    aparecerán aquí.
+                </p>
+            </div>
+
+            <!-- NOTA TÉCNICA -->
+            <div class="nota-tecnica">
+                <strong>Nota técnica:</strong>
+                El modelo OSI representa siete funciones. En redes TCP/IP,
+                las capas de sesión y presentación no siempre se implementan
+                como capas independientes. Sus funciones se muestran aquí
+                con fines didácticos. Los encabezados y valores generados
+                son ilustrativos, no paquetes reales.
+            </div>
+
+        </section>
+
+<!-- ==========================================
+     MONITOREO REAL DE RED DE WINDOWS
+=========================================== -->
+
+<section class="panel monitor-real" id="monitorReal">
+
+    <div class="monitor-encabezado">
+        <div>
+            <span class="etiqueta-seccion">MONITOREO EN TIEMPO REAL</span>
+            <h2>MONITOREO REAL DE RED</h2>
+            <p>Información obtenida directamente desde Windows mediante PowerShell.</p>
+        </div>
+
+        <div class="monitor-estado" id="monitorEstado">
+            <span class="punto-estado"></span>
+            <span id="monitorEstadoTexto">ESPERANDO CONEXIÓN</span>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN DEL EQUIPO -->
+
+    <div class="monitor-resumen">
+
+        <div class="monitor-tarjeta">
+            <span class="monitor-icono">▣</span>
+            <div>
+                <small>COMPUTADORA</small>
+                <strong id="monitorComputadora">Consultando...</strong>
+            </div>
+        </div>
+
+        <div class="monitor-tarjeta">
+            <span class="monitor-icono">▤</span>
+            <div>
+                <small>ADAPTADORES</small>
+                <strong id="monitorTotalAdaptadores">0</strong>
+            </div>
+        </div>
+
+        <div class="monitor-tarjeta">
+            <span class="monitor-icono">⇄</span>
+            <div>
+                <small>CONEXIONES TCP</small>
+                <strong id="monitorTotalConexiones">0</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ADAPTADORES DE RED -->
+
+    <div class="monitor-seccion">
+
+        <div class="monitor-titulo">
+            <h3>01. ADAPTADORES DE RED</h3>
+            <span>CAPAS 1 Y 2</span>
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-monitor">
+
+                <thead>
+                    <tr>
+                        <th>ADAPTADOR</th>
+                        <th>ESTADO</th>
+                        <th>DIRECCIÓN IPv4</th>
+                        <th>DIRECCIÓN MAC</th>
+                        <th>VELOCIDAD</th>
+                    </tr>
+                </thead>
+
+                <tbody id="monitorTablaAdaptadores">
+
+                    <tr>
+                        <td colspan="5">
+                            Esperando información de Windows...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- CONEXIONES TCP -->
+
+    <div class="monitor-seccion">
+
+        <div class="monitor-titulo">
+            <h3>02. CONEXIONES TCP ESTABLECIDAS</h3>
+            <span>CAPAS 4 Y 3</span>
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-monitor">
+
+                <thead>
+                    <tr>
+                        <th>APLICACIÓN</th>
+                        <th>IP ORIGEN</th>
+                        <th>PUERTO ORIGEN</th>
+                        <th>IP DESTINO</th>
+                        <th>PUERTO DESTINO</th>
+                        <th>ESTADO</th>
+                    </tr>
+                </thead>
+
+                <tbody id="monitorTablaConexiones">
+
+                    <tr>
+                        <td colspan="6">
+                            Esperando conexiones TCP...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- CONTROLES DEL MONITOR -->
+
+    <div class="monitor-controles">
+
+        <div>
+            <span class="monitor-actualizacion">
+                Última consulta:
+            </span>
+
+            <strong id="monitorFecha">Sin consultar</strong>
+        </div>
+
+        <button type="button" id="btnActualizarMonitor">
+            ↻ ACTUALIZAR DATOS
+        </button>
+
+    </div>
+
+    <p class="monitor-nota">
+        Los datos mostrados corresponden a las conexiones y adaptadores
+        detectados por Windows. Este panel consulta información real
+        del equipo; no captura el contenido de los paquetes.
+    </p>
+
+</section>
+
+<!-- FIN DEL MONITOREO REAL -->
+
+        <!-- COMANDOS DE RED -->
+        <section class="panel comandos">
+
+            <h2>⌨ COMANDOS DE RED</h2>
+
+            <p>
+                Selecciona un comando para analizar su funcionamiento.
+            </p>
+
+            <div id="listaComandos" class="lista-comandos"></div>
+
+        </section>
+
+        <!-- TERMINAL SIMULADA -->
+        <section class="terminal">
+
+            <div class="terminal-cabecera">
+                <span>TERMINAL WINDOWS - CMD</span>
+                <span>● ● ●</span>
+            </div>
+
+            <div class="terminal-cuerpo" id="resultado">
+                <p>Microsoft Windows [Simulador educativo]</p>
+                <p>Escribe un comando o selecciona uno de la lista.</p>
+                <p class="verde">C:\Users\Estudiante&gt;</p>
+            </div>
+
+            <form id="formularioTerminal">
+
+                <label for="comando">
+                    C:\Users\Estudiante&gt;
+                </label>
+
+                <input
+                    type="text"
+                    id="comando"
+                    placeholder="Escribe un comando..."
+                    autocomplete="off"
+                >
+
+                <button type="submit">EJECUTAR</button>
+
+            </form>
+
+            <p class="advertencia">
+                Esta terminal es una simulación educativa.
+                No ejecuta comandos reales de Windows.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+    Proyecto académico | Modelo OSI | Redes y Comunicaciones
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
