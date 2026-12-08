@@ -1253,3 +1253,104 @@ footer {
         font-size: 11px;
     }
 }
+
+/* ================================================
+   MEJORA DE NAVEGACION: CABECERA Y MENU FIJOS
+   Se agregan reglas al final para conservar el CSS
+   y las funciones existentes del proyecto.
+================================================ */
+
+:root {
+    --alto-encabezado: 110px;
+    --ancho-menu: 245px;
+}
+
+/* En computadoras y tablets: la pagina no se desplaza completa */
+@media (min-width: 751px) {
+    html,
+    body {
+        height: 100%;
+    }
+
+    body {
+        overflow: hidden;
+    }
+
+    .encabezado {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: var(--alto-encabezado);
+        z-index: 1000;
+    }
+
+    .contenedor {
+        display: block;
+        height: calc(100vh - var(--alto-encabezado));
+        min-height: 0;
+        margin-top: var(--alto-encabezado);
+    }
+
+    .menu {
+        position: fixed;
+        top: var(--alto-encabezado);
+        left: 0;
+        bottom: 0;
+        width: var(--ancho-menu);
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 900;
+    }
+
+    .contenido {
+        height: 100%;
+        margin-left: var(--ancho-menu);
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-width: 0;
+        overscroll-behavior: contain;
+    }
+}
+
+/* En celulares se conserva el desplazamiento normal para
+   evitar que el menu fijo quite espacio a la pantalla. */
+@media (max-width: 750px) {
+    html,
+    body {
+        height: auto;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    .encabezado {
+        position: static;
+        width: auto;
+        height: auto;
+    }
+
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+        margin-top: 0;
+    }
+
+    .menu {
+        position: static;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .contenido {
+        height: auto;
+        margin-left: 0;
+        overflow: visible;
+    }
+}
